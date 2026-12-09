@@ -2,8 +2,30 @@
 """Django's command-line utility for administrative tasks."""
 import os
 import sys
+import threading
 
 
+def interactive_commands():
+    while True:
+        key = input()
+
+        if key == "h":
+            print("""
+Comandos disponíveis:
+h - Ajuda
+c - Limpar terminal
+q - Sair
+""")
+
+        elif key == "c":
+            os.system("clear")
+
+        elif key == "q":
+            print("Encerrando...")
+            os._exit(0)
+            
+
+    
 def main():
     """Run administrative tasks."""
     os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'project.settings')
