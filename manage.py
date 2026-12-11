@@ -3,27 +3,10 @@
 import os
 import sys
 import threading
+from dotenv import load_dotenv
 
+load_dotenv()
 
-def interactive_commands():
-    while True:
-        key = input()
-
-        if key == "h":
-            print("""
-Comandos disponíveis:
-h - Ajuda
-c - Limpar terminal
-q - Sair
-""")
-
-        elif key == "c":
-            os.system("clear")
-
-        elif key == "q":
-            print("Encerrando...")
-            os._exit(0)
-            
 
     
 def main():

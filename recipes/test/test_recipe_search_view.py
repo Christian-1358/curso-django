@@ -15,6 +15,11 @@ class RecipeSearchViewTest(RecipeTestBase):
         response = self.client.get(reverse('recipes:search') + '?q=teste')
         self.assertTemplateUsed(response, 'recipes/pages/search.html')
 
+    def test_recipe_search_shows_success_message(self):
+        response = self.client.get(reverse('recipes:search') + '?q=teste')
+        self.assertContains(response, 'EPA, você foi pesquisar algo que eu vi.')
+        self.assertContains(response, 'class="message message-success"')
+
     def test_recipe_search_raises_404_if_no_search_term(self):
         url = reverse('recipes:search')
         response = self.client.get(url)
